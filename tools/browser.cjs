@@ -21,6 +21,8 @@ async function session(browser,w,h,touch=false,clock=false,start=false){
  const state=()=>page.evaluate(()=>({...document.getElementById('app').dataset}));
  const t=await state();
  assert.equal(t.engine,'Cocos2d-JS v3.17');assert.equal(t.layers,'4');assert.deepEqual(issues,[]);
+ assert.equal(await page.evaluate(()=>document.documentElement.lang),'en');
+ if(!start)assert.equal((await page.locator('[data-act=map]').first().innerText()).trim(),'Stages');
  const click=async act=>page.locator('[data-act="'+act+'"]').last().click({timeout:6800});
  return {page,ctx,state,click};
 }
@@ -28,7 +30,7 @@ async function desktop(b){
  const {ctx,page:p,state,click}=await session(b,1280,720);
  try{
   assert.equal((await state()).scene,'title');await capture(p,'01_invitation');
-  await click('help');assert.equal((await state()).menu,'help');await click('dismiss');
+  await click('help');assert.equal((await state()).menu,'help');assert.equal(await p.locator('.inset h2').innerText(),'How to play');await click('dismiss');
   await click('map');assert.equal(await p.locator('button.boardtile:disabled').count(),7);
   await click('demo7');await click('slow');await p.waitForTimeout(370);
   assert.equal((await state()).demo,'true');
@@ -71,15 +73,35 @@ async function touch(b){
   report.push({path:'portrait-to-landscape',points:3,position:+a.x,jump:+a.jumps,dash:+a.bursts});
  }finally{await ctx.close()}
 }
+// Exercise the same visible recovery path a player takes after a missed jump.
+async function recovery(b){
+ const {ctx,page:p,state,click}=await session(b,1024,576);
+ try{
+  await click('map');await click('demo7');
+  await p.keyboard.press('p');assert.equal((await state()).scene,'pause');
+  await p.keyboard.press('r');
+  const replay=await state();assert.equal(replay.demo,'true');assert.equal(replay.level,'8');
+  await click('stopdemo');assert.equal(await p.locator('button.boardtile:disabled').count(),7);
+  await click('level0');await p.keyboard.down('ArrowRight');
+  await p.waitForSelector('#app[data-deaths="1"]',{state:'attached',timeout:9500});
+  await p.keyboard.up('ArrowRight');
+  const message=await p.locator('#flash').textContent();assert.match(message,/Fell off the roof/);
+  await p.waitForSelector('#app[data-floor="0"][data-x="98"]',{state:'attached',timeout:6000});
+  assert.equal((await state()).deaths,'1');await p.keyboard.press('r');
+  const after=await state();assert.equal(after.deaths,'0');assert.equal(after.mask,'0');assert.equal(after.stars,'0');
+  assert.equal(after.unlocked,'1');assert.equal(after.demo,'false');
+  report.push({path:'locked demo retry and fall recovery',lockedReplay:true,message,retryClearsRun:true,stars:+after.stars});
+ }finally{await ctx.close()}
+}
 async function workshop(b){
  const {ctx,page:p}=await session(b,816,459,false,false,true);
  try{
-  await p.keyboard.down('d');await p.waitForTimeout(96);await p.keyboard.up('d');
+  await p.keyboard.down('ArrowRight');await p.waitForTimeout(126);
   assert.ok(await p.evaluate(()=>cc.director.getRunningScene() instanceof cc.Scene));
-  await capture(p,'05_starter');report.push({path:'starter',director:true});
+  await capture(p,'05_starter');await p.keyboard.up('ArrowRight');report.push({path:'starter',director:true});
  }finally{await ctx.close()}
 }
-// The clock is virtual. Only the keyboard is used to move; the game exposes no setter or testing API.
+// The clock is virtual. Only the keyboard is used to move. The game exposes no setter or testing API.
 async function keyboard(b){
  const {ctx,page:p,state}=await session(b,816,459,false,true);
  try{
@@ -112,6 +134,7 @@ async function keyboard(b){
    assert.equal(a.scene,'won');assert.equal(+a.mask,7);assert.equal(+a.deaths,0);assert.equal(+a.stars,3*(id+1));
    results.push({stage:id+1,ticks:+a.tick,seals:3,stars:+a.stars,deaths:+a.deaths,jumps:+a.jumps,bursts:+a.bursts});
   }
+  assert.equal(await p.locator('.box h2').innerText(),'All letters delivered');
   await p.clock.runFor(101);await capture(p,'06_finish');await p.reload();await p.clock.runFor(175);
   const saved=await state();assert.equal(saved.stars,'24');assert.equal(saved.unlocked,'8');
   report.push({path:'keyboard all levels virtual clock',keys:results,reloadStars:+saved.stars});
@@ -120,10 +143,11 @@ async function keyboard(b){
 (async()=>{
  const b=await chromium.launch({headless:true,channel:process.env.KITE_BROWSER||'msedge',args:['--disable-background-networking','--disable-component-update','--disable-sync','--no-first-run']});
  try{
-  for(const f of [keyboard,touch,desktop,workshop]){
+  for(const f of [keyboard,touch,desktop,recovery,workshop]){
    if(process.argv[2]&&f.name!==process.argv[2])continue;
    await f(b);console.log('PASS',f.name);
   }
+  if(!report.length)throw Error('Unknown session. Choose keyboard, touch, desktop, recovery or workshop.');
   assert.deepEqual(issues,[]);assert.deepEqual(requests,[]);
   const proof={engine:'Cocos2d-JS v3.17',browser:b.version(),test:'Playwright offline file URLs',network:requests,exceptions:issues,report};
   if(out)fs.writeFileSync(path.join(out,'sessions.json'),JSON.stringify(proof,null,2)+'\n');

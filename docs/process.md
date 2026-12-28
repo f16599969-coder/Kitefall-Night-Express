@@ -1,18 +1,23 @@
-# 设计迭代与验证记录
+# Development and playtest notes
 
-制作标识 XiaomanMotionAI。以下内容来自本项目开发与实际测试，包含 AI 辅助设计、编码与复核。试玩反馈来自开发自测，没有包装外部玩家评价。
+XiaomanMotionAI used AI assistance for implementation, playtesting and the English edition. The observations below come from development tests. No external player study was conducted.
 
-## 可玩性调整
+## What changed during playtesting
 
-- 初版第二程在两个尖刺平台后分别留 101、121 像素空隙。输入搜索要用两次冲刺才能按预想落到下一台。此时尚未向玩家解释冲刺。将两处空隙缩到 73、76，把路线搜索对前两程的可用按键限制为向右和跳跃。第二程现有 1,047 步的无伤轨迹，只跳七次，冲刺为零。
-- 起初竖屏沿用横屏四列选关。390×844 截图里的按钮过密，屏幕上下还有空余。改成竖屏弹层双列选关，再用三指分别操作方向、跳跃和冲刺。切回横屏检查触摸释放和重试。
-- 试跑时注意到破碎瓦片的印章虽然不显示，原逻辑仍可能拾取。将拾取判定也绑定到台面有效期。锁定关卡看示范时暂停，重试键调整为重看示范。
-- 剪影、山路、灯笼、驿旗和狐角色都直接绘制。玩家处于悬空或落地状态时，尾巴与围巾、后脚姿态和投影不同。对危险机关、印章和充能使用不同色相，并在状态栏写明可否冲刺。
+**The second route taught a skill too early.** The first layout left gaps of 101 and 121 pixels after two spike roofs. The route finder relied on two dashes before the player had been taught that move. Reducing the gaps to 73 and 76 pixels, then restricting the first two searches to Right and Jump, produced a clean 1,047-tick Thorn Bridge run with seven jumps and no dashes. Tailwind now introduces the dash.
 
-## 源码轨迹
+**A broken tile could leave an invisible pickup.** The renderer hid the seal when the roof crumbled, but the collision routine still allowed collection. Both now check whether the roof is active. A separate check prevents a flag from activating when an earlier seal is missing.
 
-1. 先写 [题面](brief.md) 和 [关卡数据](../start/charts.mjs)。将引擎拼接、场景和时钟作为公共输入，单独验证绘制节点能接收更新。
-2. 在 [model.mjs](../solution/model.mjs) 编写规则。用 [routes.mjs](../tools/routes.mjs) 从自然出发点搜索按键时刻。降落到目标台面、未死亡、前置印章不遗漏才保留候选。优先保留远离边缘且能继续向前的输入，并重新从第一个逻辑步回放。启发式搜索用于证明有一条路，不声称最优或唯一。
-3. 加入 [实时绘制](../solution/paint.mjs)、[界面与输入](../solution/app.mjs)、[声音](../solution/effects.mjs) 及逐关记录。查看桌面、手机横屏和竖屏画面，调整菜单与按键。
-4. [29 项测试](../evidence/rules.txt) 通过。用整数有理式交点与独立线段求交进行 205,396 次差分。八份轨迹共 9,531 个逻辑步，触达 73 块台面，65 次跳跃，45 次冲刺，零死亡。
-5. 断网浏览器走了四条路径。虚拟时钟键盘场景用实际按键把八关全部玩通，刷新后有 24 星。在第四程浏览器与逻辑轨迹相差一步，分别为 1,114 和 1,115，都无伤过关。另测桌面功能、触控旋转和起始页。详见 [sessions.json](../evidence/sessions.json)。
+**A locked demo had an ambiguous retry action.** Pressing R during a paused demo now starts that demo again. The recovery test opens the locked eighth route, pauses it, retries it and checks the seven locks again. It then walks off the first roof, observes the fall message and verifies a clean restart.
+
+**Portrait controls were cramped.** A four-column route menu left little space for labels on a 390 × 844 display. A two-column portrait menu gives each route its own play and demo targets. The touch run holds Right, Jump and Dash with three contacts before releasing them and switching to landscape.
+
+**English labels needed a second layout pass.** The workshop, stage names, help, feedback, finish panels, tests and documentation now use English. An envelope marks the gate and cracks identify fragile tiles. A layout pass at eight viewport sizes from 320 × 568 to 1280 × 720 caught the title seal extending slightly beyond its text box. The label now has extra space. The eight input tapes still clear the same routes.
+
+## Implementation trail
+
+1. The [brief](brief.md) and [charts](../start/charts.mjs) define the problem independently of the reference. The [Cocos layer](../start/engine.mjs) owns updates and four drawing nodes. The starter exposes a clock and a keyboard mask.
+2. The [simulation](../solution/model.mjs) uses fixed steps. The [route search](../tools/routes.mjs) tries key timings from the normal spawn, keeps candidates that land alive on the intended roof with the necessary seals, and replays the selected route from the start. A successful route proves reachability. It need not be the fastest route.
+3. [Painting](../solution/paint.mjs), [controls](../solution/app.mjs) and [effects](../solution/effects.mjs) follow the rules. Landing edges are brighter than the scenery. The courier's scarf, paws, tail and shadow change with motion. The charge indicator uses text and a bolt as well as color.
+4. A clean rebuild reproduced both HTML files. [All 29 rule cases](../evidence/rules.txt) passed. The [independent geometry checks](../evidence/replay.txt) covered 166,980 one-way landing cases and 38,416 segment-box cases. Eight input tapes visited all 73 roofs in 9,531 ticks, with 65 jumps, 45 dashes, 24 collected seals and zero deaths.
+5. [Five offline browser sessions](../evidence/sessions.json) covered keyboard play through the ending, simulated multi-touch, desktop menus, recovery and the starter. The keyboard run retained 24 stars after reload. On Sky Ferries it finished at 1,114 ticks compared with 1,115 in the exact replay. Browser events land on frame boundaries. The two runs agreed on the route, seals, jumps, dashes, deaths and stars.

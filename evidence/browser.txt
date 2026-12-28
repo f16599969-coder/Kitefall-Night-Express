@@ -9,5 +9,6 @@ KEY 8 won 1462 10 10 7 0 3933
 PASS keyboard
 PASS touch
 PASS desktop
+PASS recovery
 PASS workshop
-PASS 4 sessions 0 remote requests 0 page errors
+PASS 5 sessions 0 remote requests 0 page errors

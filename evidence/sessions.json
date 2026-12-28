@@ -86,7 +86,7 @@
     {
       "path": "portrait-to-landscape",
       "points": 3,
-      "position": 279,
+      "position": 287,
       "jump": 1,
       "dash": 1
     },
@@ -97,6 +97,13 @@
       "focus": "pause",
       "soundSaved": true,
       "keyboard": true
+    },
+    {
+      "path": "locked demo retry and fall recovery",
+      "lockedReplay": true,
+      "message": "Fell off the roof · Try again",
+      "retryClearsRun": true,
+      "stars": 0
     },
     {
       "path": "starter",

@@ -121,14 +121,14 @@ export function step(s,input){
  s.air=s.floor<0?s.air+1:0;
  if(s.coyote>0)s.coyote--;
  if(s.buffer>0)s.buffer--;
- if(s.y>C.bottom){wipe(s,'跌落');return s}
+ if(s.y>C.bottom){wipe(s,'Fell off the roof');return s}
  for(const v of m.traps){
   const p=at(m.tiles[v.tile],t-1),q=at(m.tiles[v.tile],t);
-  if(intersects(startX-p.x,startY-p.y,s.x-q.x,s.y-q.y,v.x-8,-18,v.w+16,31)){wipe(s,'尖刺');return s}
+  if(intersects(startX-p.x,startY-p.y,s.x-q.x,s.y-q.y,v.x-8,-18,v.w+16,31)){wipe(s,'Hit the spikes');return s}
  }
  for(const v of m.wheels){
   const p=wheel(v,t-1),q=wheel(v,t);
-  if(distance2(startX-p.x,startY-20-p.y,s.x-q.x,s.y-20-q.y)<30**2){wipe(s,'风轮');return s}
+  if(distance2(startX-p.x,startY-20-p.y,s.x-q.x,s.y-20-q.y)<30**2){wipe(s,'Hit a spinning blade');return s}
  }
  for(const v of m.seals){
   if((s.seals&v.bit)||!active(s,v.tile))continue;

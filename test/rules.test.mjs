@@ -70,9 +70,9 @@ test('R3 Swept collision includes tangents and fast crossings',()=>{
  assert.equal(distance2(-77,9,75,9),81);assert.equal(distance2(7,24,7,24),625);
 });
 test('R4 Falling, spikes and a moving wheel trigger different reasons',()=>{
- let s=seed();s.y=699;s.vy=600;s.floor=-1;step(s,0);assert.equal(s.reason,'跌落');
- s=place(1,1);const a=s.map.traps[0];s.x+=a.x-s.map.tiles[1].w/2+10;step(s,0);assert.equal(s.reason,'尖刺');
- s=seed(6);const p=wheel(s.map.wheels[0],0);s.x=p.x;s.y=p.y+20;s.floor=-1;step(s,0);assert.equal(s.reason,'风轮');
+ let s=seed();s.y=699;s.vy=600;s.floor=-1;step(s,0);assert.equal(s.reason,'Fell off the roof');
+ s=place(1,1);const a=s.map.traps[0];s.x+=a.x-s.map.tiles[1].w/2+10;step(s,0);assert.equal(s.reason,'Hit the spikes');
+ s=seed(6);const p=wheel(s.map.wheels[0],0);s.x=p.x;s.y=p.y+20;s.floor=-1;step(s,0);assert.equal(s.reason,'Hit a spinning blade');
 });
 test('R4 Checkpoint waits for earlier seals, then revives and keeps progress',()=>{
  let s=place(0,3);step(s,0);assert.equal(s.checkpoint,0);assert.equal(s.events[0].kind,'postlocked');

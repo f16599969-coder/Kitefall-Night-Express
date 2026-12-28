@@ -1,22 +1,36 @@
-# 纸鸢夜航 · 原始需求 1.0
+# Kitefall · Night Express
 
-做一道可以用 Cocos 实现、能直接游玩的专家级平台跳跃开发题。你是一名给山间驿站送信的白狐。每一程要收齐三枚印章，避开危险，抵达最右端亮灯的驿门。希望玩家能在失败后看懂原因，并有办法逐次练习更难的路线。
+**Development brief** · Expert platformer · Cocos · Single player
 
-| 编号 | 原始需求与达标条件 |
+A white fox carries the last letter of the night across eight mountain mail routes. At each stop, collect three wax seals and deliver the letter to the gate at the far right. Early jumps should teach the player how to read a roof. By dawn, the player must judge a moving landing, time a dash through a flame and avoid a spinning blade in the same run.
+
+Build the game from the [starter project](../start/README.md). Keep all eight routes, their order, par times and pickup positions. Make the difference between a safe roof, a hazard and a distant silhouette clear while the camera moves. Show what went wrong after a miss and let the player study a difficult jump without changing their score.
+
+## Requirements
+
+| ID | What the finished game must do |
 |---|---|
-| R1 | 以 Cocos 移动或桌面版引擎驱动场景和更新，交一份可离线运行的网页。逻辑按固定频率推进。相同关卡和输入序列必须得到相同结果。 |
-| R2 | 支持水平移动、长短跳、离台宽限、着地前按键缓存和空中水平冲刺。冲刺每次落地重新充能一次，未取得补给前不能连续冲刺。 |
-| R3 | 木台只在下降穿过上表面时承重。至少有水平移动、垂直移动和踩后破碎再生成的台面。人物能跟随移动台。连续高速移动要避免漏判收集或危险。 |
-| R4 | 有固定尖刺、周期移动的飞轮、空中补给、坠落和途中存档点。死亡有明确反馈，按存档点重生。保留已得印章，重开本关则清空。 |
-| R5 | 八段独立设计的山路，三枚印章齐全才能交付。前两关教基本操作，中段引入长距离和时机变化，末段组合多种危险。每关都须有可验证的无伤通关输入。 |
-| R6 | 计时、最佳成绩、连续解锁、选关、暂停、重新开始、结算和全程完成界面。刷新保留本地进度。存储失效或内容损坏时也应能继续玩。 |
-| R7 | 提供键盘和多点触控。小屏幕可横竖屏切换。丢失焦点或切后台应释放操作并暂停。音效可关。镜头随动，不让背景与可落脚区域混淆。 |
-| R8 | 提供逐关示范和可复核的评分规则。示范只能使用和玩家相同的输入，不能替玩家解锁或刷新纪录。所有素材有来源与许可说明。 |
+| R1 | Run offline in a desktop browser with a live Cocos scene and scheduled updates. Simulate at 120 fixed steps per second. Replaying the same stage and inputs must reproduce the same gameplay outcome. |
+| R2 | Support horizontal steering, braking, short and full jumps, a small grace window after leaving a ledge, a queued jump just before landing and one horizontal dash in the air. A held button must not repeat a dash. Landing restores one charge. |
+| R3 | Allow passage upward through a roof and catch the player when their feet cross its top on descent. Carry a stationary rider on horizontal and vertical platforms. Crumbling tiles must disappear, release the rider and return. Resolve fast crossings between ticks for pickups and hazards. |
+| R4 | Distinguish a fall, spikes and a moving blade on screen. A blue flame restores a spent dash once per crossing. Save a checkpoint only after all earlier seals have been collected. Respawn there with the current seals, or at the start if the flag is inactive. A restart clears the run. |
+| R5 | Make all eight routes winnable with regular controls and three seals per route. The gate must reject every incomplete set. Teach jumping before requiring a dash. Supply one reproducible, death-free input sequence per stage. |
+| R6 | Show the time and best results. Unlock stages in order. Include stage selection, pause, restart, results and a campaign ending. Retain progress across reloads when storage is available. Remain playable with a damaged save or restricted storage. |
+| R7 | Offer keyboard and simultaneous touch controls. Keep menus and controls usable in portrait and landscape. Pause on focus loss, release held inputs, provide a mute switch and keep landings visually distinct from the scenery. |
+| R8 | Offer full-speed and half-speed demonstrations for each route, including locked stages. Run them through the normal input and physics path. A demonstration must never save a record, award stars or unlock a stage. Document how to verify the game and trace the origin and permissions of all content. |
 
-## 输入约定
+## Reference tuning and scoring
 
-移动按住方向键左右或 A、D。空格、上键或 Z 跳跃，松开控制高度。Shift 或 X 触发一次水平冲刺。P 或 Esc 暂停，R 重开，M 静音，Enter 进入下一段。小屏提供对应按钮。手柄和联网排行不在范围内。
+Count time in simulation ticks. A short tap should rise less than 35 logical pixels and a full jump more than 121. Allow 11 ticks of ledge grace and a 14-tick jump buffer. A fragile tile breaks 86 ticks after first contact and returns 313 ticks after that original contact. The first two routes must be clearable without dashing.
 
-## 交付约定
+Award one star for a delivery, a second for no deaths and a third for a death-free time at or below par. There are 24 stars in total. Save the fastest time and highest star count independently. A miss costs time. A pause does not.
 
-起始包只提供引擎、绘制入口、关卡数据和接口空壳。答案应包含源码、运行说明、免安装参考成品、自动测试、操作验收和改动记录。视觉为原创风格化山间夜景，无需现成图片或外部音乐。
+## Inputs
+
+Use **← / →** or **A / D** to move. Use **Space**, **↑** or **Z** to jump. Release early for a short hop. Use **X** or **Shift** to dash. **P / Esc** pauses, **R** retries, **M** toggles sound and **Enter** advances after a delivery. Provide equivalent touch actions through the controls and menus.
+
+## What to turn in
+
+Submit the editable source, a standalone playable HTML build, build instructions with pinned tools, executable checks, an agent playtest with a scoring rubric and a short history of design changes. Identify sources and licenses, including permission for the client's model training, evaluation and adaptation work. Use original artwork and sound effects. Keep accounts, credentials, third-party commercial material and real production data out of the package.
+
+The [workshop](../Workshop.html) supplies the scene, the clock, input bits and route geometry. Movement, scoring and the rest of the game are the assignment.

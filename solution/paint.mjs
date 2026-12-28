@@ -34,7 +34,7 @@ function star(c,x,y,r,col=cream,n=4,k=.265){
 }
 function glyph(c,txt,x,y,size=16,color=cream,align='center',serif=false){
  c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';
- c.font='bold '+size+'px '+(serif?'"Songti SC","STSong","SimSun",serif':'system-ui,"Microsoft YaHei",sans-serif');
+ c.font='bold '+size+'px '+(serif?'Georgia,serif':'system-ui,sans-serif');
  c.fillText(txt,x,y);
 }
 function tx(c,x,y,angle=0,z=1,h=z){c.save();c.translate(x,y);c.rotate(angle);c.scale(z,h)}
@@ -309,7 +309,8 @@ function tile(c,o,p,s,t,fake=false){
  if(moving||broken){
   const pos=w*.5;
   poly(c,[pos-21,17,pos+21,17,pos+14,30,pos-14,30],'#143247',top,1.56);
-  glyph(c,broken?'裂':o.dx?'↔':'↕',pos,23.4,13,top);
+  if(broken)drawLine(c,[pos+3,18.5,pos-.8,22,pos+1.8,23.7,pos-3.9,28.3],top,1.9);
+  else glyph(c,o.dx?'↔':'↕',pos,23.4,13,top);
   if(falling){const r=1-(s.tick-s.cracks[o.i])/LIMITS.breakAt;rect(c,0,-4,w*r,3,1,rouge)}
  }
  c.restore();
@@ -325,7 +326,10 @@ function goal(c,m,t,lit){
  shape(c,'M-78 -121 Q-42 -104 0 -139 Q42 -104 78 -121 L56 -102 H-56Z','#21384a','#462334',2.187);
  shape(c,'M -78 -122 Q-52 -111 0 -137 Q52 -111 78 -122',null,'#ffe395',2.585);
  rect(c,-19,-116,38,28,3,lit?'#137675':'#b13435',cream,1.773);
- glyph(c,'驿',0,-102,21,cream,'center',true);
+ rect(c,-12,-110,24,16,1.65,null,cream,1.85);
+ drawLine(c,[-11,-109,0,-101,11,-109],cream,1.72);
+ drawLine(c,[-11,-95,-4,-102],cream,1.44);
+ drawLine(c,[11,-95,4,-102],cream,1.44);
  if(lit){
   for(let j=0;j<9;j++)star(c,-27+hash(j*817)*54,-5-(hash(j)*67+t*18)%84,2+hash(j)*3,cream);
  }else{

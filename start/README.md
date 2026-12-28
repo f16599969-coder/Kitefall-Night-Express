@@ -1,7 +1,39 @@
-# 发题用起点
+# Starter workshop
 
-保留本目录、vendor、tools/build.cjs、package.json 和 package-lock.json。题面在 [docs/brief.md](../docs/brief.md)。在上级目录用 npm ci --ignore-scripts 装入固定工具，再执行 node tools/build.cjs --start。也可以直接打开 [Workshop.html](../Workshop.html) 检查输入。它有 Cocos 场景、四个绘制节点、几何平台和键盘掩码显示，方块没有接入移动算法。
+Read the [development brief](../docs/brief.md) first. Open [Workshop.html](../Workshop.html) in a desktop browser and look at the counter. Hold **Right** for an input value of **2**. Add **Space** for **6**. Release both for **0**. The orange marker stays put until you implement movement.
 
-[charts.mjs](charts.mjs) 是八份原始数据。每项分别为名称、英文提示、操作提示、限时秒数、平台规格。每段平台元组依次为前方空隙、宽度、表面高度、标记串、移动半径和运动周期。空隙指从左侧前一段平台的右端到此平台的左端。坐标原点在左上角。标记 S 为印章、C 为途中存档旗、H/V 为平移及上下摆动、B 为破碎台、A 为尖刺、K 为前一空隙里的补给、W 为前一空隙里的飞轮。
+## Build your copy
 
-[engine.mjs](engine.mjs) 提供 stage({advance,draw})。advance(dt) 接收秒，draw(layer,ctx) 接收 0–3 层和统一为 1088×612 逻辑像素的绘图环境。起点的 [app.mjs](app.mjs) 展示按键采集和固定时步。补完 [model.mjs](model.mjs) 中的状态与规则，再实现镜头、表现和界面。输入掩码为左 1、右 2、跳 4、冲刺 8，可做按位或。测试时将事件转化为掩码序列，每 1/120 秒推进一步。
+Run these commands from the directory containing `package.json`. The reference toolchain uses Node.js 26.15.0 and npm 11.21.3. A first installation needs npm registry access or a populated cache.
+
+~~~sh
+npm ci --ignore-scripts --no-audit --no-fund
+node tools/build.cjs --start
+~~~
+
+Reopen `Workshop.html` after each build. Use the `--start` switch throughout the assignment. The default build and the package scripts for grading belong to the full reference distribution.
+
+## Where to begin
+
+1. [engine.mjs](engine.mjs) starts the Cocos scene and calls `stage({advance, draw})`. The scheduler passes elapsed seconds to `advance(dt)`. Each of the four nodes calls `draw(layer, ctx)` with a layer index from 0 to 3 and a 1088 × 612 logical coordinate space. The top-left corner is the origin. Positive Y points down.
+2. [app.mjs](app.mjs) already collects the arrow keys, Space and X. It advances one tick per 1/120 second. Combine **Left = 1**, **Right = 2**, **Jump = 4** and **Dash = 8** with bitwise OR. Keep the previous mask to distinguish a new press from a held key.
+3. [model.mjs](model.mjs) exposes `create(id)` and `step(state, mask)`. Start with acceleration and landing on a flat roof. Then try a jump with an early release. Add moving surfaces, hazards, checkpoints and collectibles before building the camera, menus, touch controls and replays.
+4. For a simple regression check, start from `create(0)` twice and feed both runs the same input sequence. Compare position, clock, collected seals and result after every step. Keep particle randomness out of the physics.
+
+## Route data
+
+Each entry in [charts.mjs](charts.mjs) holds a stage name, a hint, a par time in seconds and a list of platform tuples. A tuple gives the **gap from the preceding right edge**, **width**, **top Y**, optional **flags**, optional **travel radius** and optional **period in ticks**. For example, `[135,168,409,'H',45,338]` describes a horizontal platform 168 pixels wide that moves 45 pixels to either side of its base position.
+
+| Flag | Meaning |
+|---|---|
+| S | Wax seal above this roof |
+| C | Checkpoint flag |
+| H / V | Horizontal or vertical movement |
+| B | Crumbling tile |
+| A | Spikes near the far edge |
+| K | Blue dash recharge in the preceding gap |
+| W | Moving blade in the preceding gap |
+
+## Provenance
+
+This starter was created for Kitefall with AI assistance. The bundled Cocos2d-JS v3.17 web runtime is drawn from the [official source](https://github.com/cocos2d/cocos2d-html5/tree/c0324ad511b7e327a597d9a0d27e5a7d9f4fbc07). See the [source manifest](../vendor/source.json), [web license](../vendor/LICENSE_cocos2d-html5.txt) and [underlying engine license](../vendor/LICENSE_cocos2d-x.txt). Retain both license notices with the runtime. The commissioning client may use and adapt the original starter material for model training and evaluation under the order terms.

@@ -28,7 +28,7 @@ const SVG={
 function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+SVG[k]+'"/></svg>'}
 function btn(code,title,style='',opts=''){return '<button data-act="'+code+'" class="btn '+style+'" '+opts+'>'+title+'</button>'}
 function round(key,ico,title){return '<button class="round" aria-label="'+title+'" title="'+title+'" data-act="'+key+'">'+icon(ico)+'</button>'}
-function sound(){return round('sound',book.quiet?'off':'on',book.quiet?'开启声音':'关闭声音')}
+function sound(){return round('sound',book.quiet?'off':'on',book.quiet?'Unmute':'Mute')}
 function say(line){$('readout').textContent=line}
 function fx(k){cue(k,book.quiet)}
 function save(){saved=write(storage,book)}
@@ -38,10 +38,10 @@ function rate(n){return [1,2,3].map(v=>'<span class="gem '+(n>=v?'lit':'')+'">�
 function mod(html,clazz=''){return '<div class="shade"><div class="box '+clazz+'">'+html+'</div></div>'}
 function mapPanel(){
  const level=unlocked(book);
- return mod(round('home','close','回首页')+'<div class="em">The eight crossings</div><h2>八程夜路　<span class="stamps">✦ '+total(book)+' / 24</span></h2><div class="routes">'+MAPS.map(m=>{
+ return mod(round('home','close','Home')+'<div class="em">Night Express</div><h2>Stages  <span class="stamps">✦ '+total(book)+' / 24</span></h2><div class="routes">'+MAPS.map(m=>{
   const a=book.rows[m.id],open=m.id<=level;
-  return '<div class="location '+(open?'open ':'')+(m.id===level?'live':'')+'"><button class="boardtile" data-act="level'+m.id+'" '+(open?'':'disabled')+'><span>'+pad(m.id+1)+' · '+(open?'可启程':'未解锁')+'</span>'+m.name+'<small>'+(a.best?number(a.best)+' · '+'✦'.repeat(a.stars):'目标 '+m.par+' 秒')+'</small></button><button class="preview" data-act="demo'+m.id+'">▷  看示范</button></div>'
- }).join('')+'</div><div class="sub">通关解锁下一程，示范不会写入成绩。</div>','mapbox');
+  return '<div class="location '+(open?'open ':'')+(m.id===level?'live':'')+'"><button class="boardtile" data-act="level'+m.id+'" '+(open?'':'disabled')+'><span>'+pad(m.id+1)+' · '+(open?'Open':'Locked')+'</span>'+m.name+'<small>'+(a.best?number(a.best)+' · '+'✦'.repeat(a.stars):'Par '+m.par+'s')+'</small></button><button class="preview" data-act="demo'+m.id+'">▷  Watch demo</button></div>'
+ }).join('')+'</div><div class="sub">Finish a stage to unlock the next. Demos never change your scores.</div>','mapbox');
 }
 function paintUI(){
  
@@ -50,38 +50,38 @@ function paintUI(){
  deck.classList.toggle('live',scene==='play'&&!demo&&!overlay);
  let html='';
  if(scene==='title'){
-  html='<div class="mark"><div class="tag">'+icon('moon')+' KITEFALL　 /　夜航驿局</div><h1>纸鸢夜航<span class="seal">急<br>送</span></h1><p>带上最后一封信，穿过八座云中驿站。</p></div>'+
-  '<div class="menu">'+btn('play',complete?'再飞一程':progress?'继续投递':'开始投递','main')+btn('map',icon('map')+' 选关')+'</div>'+
-  '<div class="radios">'+round('help','help','操作说明')+sound()+'</div>'+
-  '<div class="keyhelp">'+(hand?'双指操作 · 横屏游玩视野更好':'<span><b>←</b><b>→</b> 移动</span><span><b>空格</b> 跳跃</span><span><b>X</b> 冲刺</span><span><b>P</b> 暂停</span>')+'</div>'+
-  '<div class="meta">已寄出　'+book.rows.filter(r=>r.best).length+' / 8　　✦ '+total(book)+'</div>';
+  html='<div class="mark"><div class="tag">'+icon('moon')+' NIGHT EXPRESS</div><h1>Kitefall<span class="seal" aria-hidden="true"><svg viewBox="0 0 26 25"><path d="M2 5h22v15H2z M2 5l11 9L24 5 M2 20l8-8m14 8-8-8"/></svg></span></h1><p>Eight stops. One last letter before dawn.</p></div>'+
+  '<div class="menu">'+btn('play',complete?'Fly again':progress?'Continue':'Start run','main')+btn('map',icon('map')+' Stages')+'</div>'+
+  '<div class="radios">'+round('help','help','How to play')+sound()+'</div>'+
+  '<div class="keyhelp">'+(hand?'Use both hands · Play in landscape for a wider view':'<span><b>←</b><b>→</b> Move</span><span><b>Space</b> Jump</span><span><b>X</b> Dash</span><span><b>P</b> Pause</span>')+'</div>'+
+  '<div class="meta">Delivered  '+book.rows.filter(r=>r.best).length+' / 8  ·  ✦ '+total(book)+'</div>';
  }else if(scene==='map'){html=mapPanel()}
  else{
-  const controls=demo?btn('stopdemo','退出示范'):round('pause','pause','暂停');
+  const controls=demo?btn('stopdemo','Exit demo','exit-demo'):round('pause','pause','Pause');
   html='<div class="topleft"><div class="tagger"><span>'+pad(m.id+1)+'</span>'+m.name+'</div><div id="gems" class="stampcount"></div><div id="charge" class="paper charge"></div></div>'+
    '<div class="radios"><div class="paper ticker" id="clock"></div>'+sound()+controls+'</div>'+
    '<div class="progress">'+m.seals.map(v=>'<span class="pips" style="left:'+((m.tiles[v.tile].x+v.x)/m.end*100).toFixed(2)+'%"></span>').join('')+'<i id="bar"><strong></strong></i></div>'+
    '<div class="info" id="flash"></div><div class="hint" id="hint">'+
-   (demo?'<span class="demobadge">示范 · 不计成绩　</span>'+btn('slow',ctx.slowed?'正常速度':'半速'):'收齐三枚印章，抵达驿门')+'</div>'+
-   (demo?'<div class="keypic"><span id="r">向右</span><span id="j">跳跃</span><span id="b">冲刺</span></div>':'');
+   (demo?'<span class="demobadge">Demo · No score  </span>'+btn('slow',ctx.slowed?'Full speed':'Half speed'):'Collect all three seals to open the gate.')+'</div>'+
+   (demo?'<div class="keypic"><span id="r">Right</span><span id="j">Jump</span><span id="b">Dash</span></div>':'');
   if(scene==='pause'){
-   html+=mod('<div class="em">Flight paused</div><h2>歇一歇</h2><p class="sub">第 '+pad(m.id+1)+' 程 · '+m.name+'　'+number(s.tick)+'<br>'+m.tip+'</p>'+
-    '<div class="row">'+btn('resume','继续','main')+(demo?btn('redemo','重看示范'):btn('restart','重新开始'))+btn('map','换一关')+'</div><div class="row">'+btn('help','玩法说明')+btn('home','回首页')+'</div>')
+   html+=mod('<div class="em">Night Express</div><h2>Paused</h2><p class="sub">Stage '+pad(m.id+1)+' · '+m.name+' · '+number(s.tick)+'<br>'+m.tip+'</p>'+
+    '<div class="row">'+btn('resume','Resume','main')+(demo?btn('redemo','Replay demo'):btn('restart','Restart'))+btn('map','Stages')+'</div><div class="row">'+btn('help','How to play')+btn('home','Home')+'</div>')
   }
   if(scene==='won'){
    const last=m.id===7;
-   html+=mod('<div class="em">'+(demo?'Practice replay':last?'All letters delivered':'Letter delivered')+'</div><h2>'+
-     (demo?'示范结束':last?'八驿全通':'信已送达')+'</h2><div class="rating">'+rate(medals(s))+'</div>'+
-     '<div class="plaque"><div><small>本程</small><b>'+number(s.tick)+'</b></div><div><small>失手</small><b>'+s.deaths+'</b></div><div><small>印章</small><b>3 / 3</b></div></div>'+
-     '<p class="sub">'+(demo?'只走示范路线，没有写入成绩。':(pr?'刷新纪录　':'')+'全程共得 '+total(book)+' 星　·　'+(medals(s)===3?'无伤且在 '+m.par+' 秒内抵达':s.deaths?'无伤再得一星，限时无伤可得三星':'无伤且在 '+m.par+' 秒内抵达可得三星'))+(saved?'':'<br>存储不可用，成绩仅保留到本次关闭。')+'</p>'+
-     '<div class="row">'+(demo?(m.id<=progress?btn('restart','我来试试','main'):''):last?btn('home','回首页','main'):btn('next','下一程','main'))+btn('map','选关')+(demo?btn('redemo','再看一次'):btn('restart','重试'))+'</div>');
+   html+=mod('<div class="em">'+(demo?'Flight school':last?'Night Express · 08 / 08':'Stage complete')+'</div><h2>'+
+     (demo?'Demo complete':last?'All letters delivered':'Letter delivered')+'</h2><div class="rating">'+rate(medals(s))+'</div>'+
+     '<div class="plaque"><div><small>Time</small><b>'+number(s.tick)+'</b></div><div><small>Falls</small><b>'+s.deaths+'</b></div><div><small>Seals</small><b>3 / 3</b></div></div>'+
+     '<p class="sub">'+(demo?'Practice flight. Your records are unchanged.':(pr?'New best!  ':'')+total(book)+' / 24 stars · '+(medals(s)===3?'Clean run within par ('+m.par+'s)':s.deaths?'Earn a second star with a clean run.':'Finish in '+m.par+'s or less for three stars.'))+(saved?'':'<br>Storage is off. Scores last until you close this tab.')+'</p>'+
+     '<div class="row">'+(demo?(m.id<=progress?btn('restart','Try it','main'):''):last?btn('home','Home','main'):btn('next','Next stage','main'))+btn('map','Stages')+(demo?btn('redemo','Watch again'):btn('restart','Retry'))+'</div>');
   }
  }
- if(overlay==='help')html+=mod(round('dismiss','close','返回')+'<div class="em">How to play</div><h2>云上投递须知</h2>'+
-  '<div class="detail"><b>01　移动与跳跃</b>　← → 或 A D 移动，空格、↑ 或 Z 跳跃。长按跳得更高，起跳前留点助跑距离。</div>'+
-  '<div class="detail"><b>02　空中冲刺</b>　在半空按 X 或 Shift 平飞一段。落地或穿过青焰后可再用。青台会动，橙瓦会碎，避开红刺和风轮。</div>'+
-  '<div class="detail"><b>03　收齐三印</b>　拾满旗前的印再过红旗，失手将从这里继续。抵达驿门得一星，无伤加一星，限时无伤得三星。</div>'+
-  '<div class="detail"><b>04　练习路线</b>　选关可看逐关示范。P 或 Esc 暂停，R 重来，M 静音。触屏可同时按移动和动作键。</div><div class="row">'+btn('dismiss','知道了','main')+'</div>','inset');
+ if(overlay==='help')html+=mod(round('dismiss','close','Back')+'<div class="em">Courier guide</div><h2>How to play</h2>'+
+  '<div class="detail"><b>01  Run and jump</b>  Move with ← → or A and D. Press Space, ↑ or Z to jump. Take a running start and hold to jump higher.</div>'+
+  '<div class="detail"><b>02  Dash</b>  Press X or Shift in the air. Land or cross a blue flame to recharge. Teal roofs move. Orange roofs crumble. Avoid spikes and blades.</div>'+
+  '<div class="detail"><b>03  Deliver</b>  Collect every seal before the flag to save your place. All three open the gate. Finish for one star, go without a fall for two, and finish clean within par for three.</div>'+
+  '<div class="detail"><b>04  Practice</b>  Watch demos in Stages. P or Esc pauses, R retries, M toggles sound. On touchscreens hold a direction while tapping Jump or Dash.</div><div class="row">'+btn('dismiss','Got it','main')+'</div>','inset');
  hud.innerHTML=html;
  app.dataset.unlocked=String(progress+1);app.dataset.stars=String(total(book));app.dataset.muted=String(book.quiet);
  if(['play','pause','won'].includes(scene))refresh(true);
@@ -93,13 +93,13 @@ function refresh(rebuild=false){
  if(!gems||!charge)return;
  if(gems.dataset.mask!==String(s.seals)||rebuild){
   gems.dataset.mask=String(s.seals);gems.innerHTML=[1,2,4].map(i=>'<span class="gem '+(s.seals&i?'lit':'')+'">✦</span>').join('');
-  gems.setAttribute('aria-label','已集 '+count(s.seals)+' 枚印章')
+  gems.setAttribute('aria-label',count(s.seals)+' of 3 seals collected')
  }
  if(charge.dataset.state!==String(s.ready)||rebuild){
-  charge.dataset.state=String(s.ready);charge.classList.toggle('off',!s.ready);charge.innerHTML=icon('bolt')+'<span>'+(s.ready?'可冲刺':'待充能')+'</span>'
+  charge.dataset.state=String(s.ready);charge.classList.toggle('off',!s.ready);charge.setAttribute('aria-label',s.ready?'Dash ready':'Dash unavailable');charge.innerHTML=icon('bolt')+'<span>'+(s.ready?'Dash ready':'Dash spent')+'</span>'
  }
  if(!ctx.demo){
-  const line=s.tick<HZ*5?m.tip:s.checkpoint?'已过驿旗　·　收齐三印抵达驿门':m.id===0?'三枚印章都要拿到　·　驿旗可存进度':m.tip;
+  const line=s.tick<HZ*5?m.tip:s.checkpoint?'Checkpoint saved · Bring all three seals to the gate.':m.id===0?'Collect all three seals. The flag saves your place.':m.tip;
   updateText($('hint'),line);
  }
  if(ctx.demo)for(const [i,v] of [['r',2],['j',4],['b',8]])$(i)?.classList.toggle('lit',!!(ctx.mask&v));
@@ -110,7 +110,7 @@ function refresh(rebuild=false){
 function page(name){
  release();overlay='';debt=0;ctx.scene=name;prompt=0;
  if(['title','map'].includes(name)){ctx.demo=false;ctx.g=seed();ctx.fx=[];ctx.trail=[];ctx.view=0}
- paintUI();say(name==='title'?'纸鸢夜航':name==='map'?'选择关卡':ctx.g.map.name);
+ paintUI();say(name==='title'?'Kitefall':name==='map'?'Choose a stage':ctx.g.map.name);
 }
 function go(id,preview=false){
  if(id<0||id>=MAPS.length||(!preview&&id>unlocked(book)))return;
@@ -118,7 +118,7 @@ function go(id,preview=false){
  slot=0;remaining=guide[id].tape[0][0];page('play');
 }
 function pause(){
- if(ctx.scene==='play'){page('pause');say('已暂停')}
+ if(ctx.scene==='play'){page('pause');say('Paused')}
 }
 function action(code){
  if(overlay&&code!=='dismiss')return;
@@ -166,7 +166,7 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>ids.delete(e.code));
 window.addEventListener('blur',()=>{release();pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){release();pause()}});
-const arrows=[['left',1,'向左'],['right',2,'向右'],['burst',8,'冲刺'],['go',4,'跳跃']];
+const arrows=[['left',1,'Left'],['right',2,'Right'],['burst',8,'Dash'],['go',4,'Jump']];
 function control(i){
  let [a,v,title]=arrows[i];
  return '<button class="pad '+a+'" aria-label="'+title+'" data-hold="'+v+'">'+(i<2?icon(a):title)+'</button>'
@@ -183,8 +183,8 @@ for(const b of deck.querySelectorAll('button')){
 function notify(text,dur=1.14){ctx.message=text;prompt=dur;say(text)}
 function event(e){
  const s=ctx.g;fx(e.kind);
- const m={locked:'还差 '+(3-count(s.seals))+' 枚印章 · 可按 R 重来',postlocked:'留意身后的印章，收齐才能存档',
-  charge:'青焰补给 · 再按一次冲刺',post:'驿旗点亮 · 已存进度',miss:s.reason+' · 重新出发'};
+ const m={locked:(3-count(s.seals))+(count(s.seals)===2?' seal':' seals')+' missing · '+(hand?'Pause to retry':'Press R to retry'),postlocked:'Missed a seal. Go back to activate the flag.',
+  charge:'Dash restored · Press again!',post:'Checkpoint saved',miss:s.reason+' · Try again'};
  if(!ctx.demo&&m[e.kind])notify(m[e.kind],e.kind==='miss'?.63:1.33);
  const n={rise:4,land:5,dash:13,miss:17,win:50,post:16,seal:14,charge:13,crumble:13,return:8}[e.kind]||0;
  for(let j=0;j<n;j++){
@@ -208,7 +208,7 @@ function update(dt){
   if(ctx.demo){
    const tape=guide[s.map.id].tape;
    if(remaining===0)remaining=tape[++slot]?.[0]??0;
-   if(!remaining){notify('示范未达终点');page('map');return}
+   if(!remaining){notify('Demo stopped before the gate.');page('map');return}
    mask=tape[slot][1];remaining--;
   }
   ctx.mask=mask;step(s,mask);debt--;
