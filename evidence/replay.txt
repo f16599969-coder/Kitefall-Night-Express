@@ -1,0 +1,10 @@
+{"oneWayCases":166980,"found":41350,"miss":125630,"segmentBoxCases":38416,"total":205396}
+{"route":1,"ticks":1072,"seals":7,"deaths":0,"jumps":7,"bursts":0,"renewed":0,"medals":3,"won":true,"surfaces":8,"motionSha256":"211c99e15e7e5882ad5625a917a9504f2db093f1c0ae71bb0a1e06f42a9de01d"}
+{"route":2,"ticks":1047,"seals":7,"deaths":0,"jumps":7,"bursts":0,"renewed":0,"medals":3,"won":true,"surfaces":8,"motionSha256":"214db5e4f51e33f51d8fde81b152e86c71bea763d3888a473e18157275314341"}
+{"route":3,"ticks":1147,"seals":7,"deaths":0,"jumps":7,"bursts":6,"renewed":0,"medals":3,"won":true,"surfaces":8,"motionSha256":"7be189ceebffad0fa3b5cd4c478773c436fcf4156983656dee42f869a3e48d90"}
+{"route":4,"ticks":1115,"seals":7,"deaths":0,"jumps":8,"bursts":4,"renewed":0,"medals":3,"won":true,"surfaces":9,"motionSha256":"5dc8fe1383c87c2ea802aef75af46b73c16a1491343a1e15b5e9c3fab4d6499f"}
+{"route":5,"ticks":1204,"seals":7,"deaths":0,"jumps":9,"bursts":7,"renewed":0,"medals":3,"won":true,"surfaces":10,"motionSha256":"217d87894adc07b97765e91cebbbbf7eec78e4f1597810d2c49abfab1a9a02fd"}
+{"route":6,"ticks":1271,"seals":7,"deaths":0,"jumps":8,"bursts":10,"renewed":3,"medals":3,"won":true,"surfaces":9,"motionSha256":"1f8d91f0ab4587bd759dadc9ed6fcc857cdd8f4a90d28ae4d507934b5dd52b53"}
+{"route":7,"ticks":1213,"seals":7,"deaths":0,"jumps":9,"bursts":8,"renewed":0,"medals":3,"won":true,"surfaces":10,"motionSha256":"e65a96dc427a0ac31352f08c3f46ff340f85070db17a1d62f3a6c2ca7e1febad"}
+{"route":8,"ticks":1462,"seals":7,"deaths":0,"jumps":10,"bursts":10,"renewed":2,"medals":3,"won":true,"surfaces":11,"motionSha256":"16418002e430a7a5e086a711ca9c6a3622ea2a80481a1eece93377f2f006bf1c"}
+PASS {"totalTicks":9531,"jumps":65,"dashes":45,"stops":73,"stamps":24,"deaths":0}

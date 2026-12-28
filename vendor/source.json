@@ -1,0 +1,406 @@
+{
+  "upstream": "https://github.com/cocos2d/cocos2d-html5",
+  "commit": "c0324ad511b7e327a597d9a0d27e5a7d9f4fbc07",
+  "engine": "Cocos2d-JS v3.17",
+  "module": "CCBoot + core and actions",
+  "omit": "Base64Images.js (loading art and counter). No other engine module assets are bundled.",
+  "scripts": 77,
+  "bundleSha256": "ca04eaee9ae12b5b21d6ca1aa8c9fc98c9ce20cecfd35aeeafaa717f89a3b8ba",
+  "files": [
+    {
+      "file": "CCBoot.js",
+      "bytes": 92872,
+      "sha256": "ddb7319ee80cbb6fb4a46f13c07e040b11e23db2576cfaee48edf2bc18af4a9c"
+    },
+    {
+      "file": "cocos2d/core/event-manager/CCEventHelper.js",
+      "bytes": 4893,
+      "sha256": "beb0f3a386aae94888d53bdbf42c7f4dbaa544cac7e5f22bd5469b7c07972983"
+    },
+    {
+      "file": "CCDebugger.js",
+      "bytes": 21597,
+      "sha256": "f4f0c24b698d8cf32679609bf7f63d04c56b32afc2ba7dcc2d571b6f43bcb617"
+    },
+    {
+      "file": "cocos2d/core/utils/BinaryLoader.js",
+      "bytes": 5800,
+      "sha256": "43594b41fee938ee276542d158cbd716cccb8791ad020fefe93b442ef5c161c0"
+    },
+    {
+      "file": "cocos2d/core/platform/CCClass.js",
+      "bytes": 12810,
+      "sha256": "20b648e79537a363a68b8a8640dfb25b419518387cab5459b1f7ae5ae6ead03d"
+    },
+    {
+      "file": "cocos2d/core/platform/CCCommon.js",
+      "bytes": 4922,
+      "sha256": "db3528aa4439c8cf5c2638041c5a9ecfcff58a7912be1754c757988d574dc812"
+    },
+    {
+      "file": "cocos2d/core/cocoa/CCGeometry.js",
+      "bytes": 9922,
+      "sha256": "c7be54b71580a0c15d4562f924044a97ff284b19d2c1c3efa6e15c8c63ed7f1d"
+    },
+    {
+      "file": "cocos2d/core/platform/CCSAXParser.js",
+      "bytes": 5370,
+      "sha256": "77f98478e21e745f7aa837e34ba4bd70a81ec0cde9a5ca35401509d0f1d751d1"
+    },
+    {
+      "file": "cocos2d/core/platform/CCLoaders.js",
+      "bytes": 5638,
+      "sha256": "78d6eb89b53f06f6f21d7fd6a6878f80e94a2c471524edd2a18355744a354ca4"
+    },
+    {
+      "file": "cocos2d/core/platform/CCConfig.js",
+      "bytes": 11761,
+      "sha256": "a483605c601bfb4d8e8b5a875f66a55179e045374456e015c16c33cee1741115"
+    },
+    {
+      "file": "cocos2d/core/platform/miniFramework.js",
+      "bytes": 8036,
+      "sha256": "91dae6fb97a3d66348eb001e0e9e23dfe3580efbbdf5f90a246be4748e050815"
+    },
+    {
+      "file": "cocos2d/core/platform/CCMacro.js",
+      "bytes": 17456,
+      "sha256": "908db37d95a823f85705dc3278a0e56512495880370d55f3a27671bc051573a3"
+    },
+    {
+      "file": "cocos2d/core/platform/CCTypes.js",
+      "bytes": 32739,
+      "sha256": "a7fb46b7cc094ebb09b6501fe43fb2309f7340488bf93729e2550335069e0d4e"
+    },
+    {
+      "file": "cocos2d/core/platform/CCEGLView.js",
+      "bytes": 51233,
+      "sha256": "ea11fc038027513cb009c68cf42660bf27f17a751329ead5c7dc3c4115f85bfd"
+    },
+    {
+      "file": "cocos2d/core/platform/CCScreen.js",
+      "bytes": 5551,
+      "sha256": "5587005f1dda6a239671fe0dbcb00018a5ed79b7a19608fff4646b1b147c31df"
+    },
+    {
+      "file": "cocos2d/core/platform/CCVisibleRect.js",
+      "bytes": 3821,
+      "sha256": "81bbfb4cec90ca26abbf0b686657f0ff9509395339de3ba00da1ad4cda81f136"
+    },
+    {
+      "file": "cocos2d/core/platform/CCInputManager.js",
+      "bytes": 22273,
+      "sha256": "ca427aad5f096e4bcd5517ec16c8d5dffb4967b0c3b2328e941421e27d45ad92"
+    },
+    {
+      "file": "cocos2d/core/platform/CCInputExtension.js",
+      "bytes": 4969,
+      "sha256": "9e25e974f3443b42b27520469293f83ba64e56061bc350f4ffa248e97f8d22f2"
+    },
+    {
+      "file": "cocos2d/core/cocoa/CCAffineTransform.js",
+      "bytes": 10396,
+      "sha256": "34898a7bc0f8c215f942e312b94b425713383af8f1c41d5ee74226e7d71d4696"
+    },
+    {
+      "file": "cocos2d/core/support/CCPointExtension.js",
+      "bytes": 13166,
+      "sha256": "b098d6e5ef1d26fa76ae848d2ad660cb589a77d7838b97578fc0d0b7e732a8f5"
+    },
+    {
+      "file": "cocos2d/core/support/CCVertex.js",
+      "bytes": 6049,
+      "sha256": "bad6b49a24748545e9ecba6948770209a08717ad62899b91d2633240dbbea2ea"
+    },
+    {
+      "file": "cocos2d/core/support/TransformUtils.js",
+      "bytes": 2448,
+      "sha256": "5c22d64e67bd14720f45b36edb628ba7a2dc06bf0c32e76d1d84253ec20c9a2d"
+    },
+    {
+      "file": "cocos2d/core/event-manager/CCTouch.js",
+      "bytes": 4938,
+      "sha256": "e317367b7c79ba2e79dcdd98e9e0f0d7ceb727bc25b1557a9243bc6ecf5e52e2"
+    },
+    {
+      "file": "cocos2d/core/event-manager/CCEvent.js",
+      "bytes": 9776,
+      "sha256": "f4790fcdb78e089294117511470deb0ecc01c82a04dabd3d51a139f6df78005c"
+    },
+    {
+      "file": "cocos2d/core/event-manager/CCEventListener.js",
+      "bytes": 17678,
+      "sha256": "25b89de2d81431a39381b26bd48291e3ec14b74c81770cf65864b8c0613e6b84"
+    },
+    {
+      "file": "cocos2d/core/event-manager/CCEventManager.js",
+      "bytes": 40896,
+      "sha256": "5488bf1d032286019c5e8c3e187b5316c662180f2ed087b73742b571437bde93"
+    },
+    {
+      "file": "cocos2d/core/event-manager/CCEventExtension.js",
+      "bytes": 4204,
+      "sha256": "9b754f6f7da74863051014a0e051c11afbca29f155fa74e6c51b3e1ad9bc0f74"
+    },
+    {
+      "file": "cocos2d/core/renderer/GlobalVertexBuffer.js",
+      "bytes": 4339,
+      "sha256": "53288491cebc0cb1ba59cb2c2d07cd72b17df1001fa86e8018ac1a3a5fe37b99"
+    },
+    {
+      "file": "cocos2d/core/renderer/RendererCanvas.js",
+      "bytes": 15329,
+      "sha256": "65bc40fac086552f2818b2fb77a0991951b294e91fca38d59fea7b06b240f6f4"
+    },
+    {
+      "file": "cocos2d/core/renderer/RendererWebGL.js",
+      "bytes": 15941,
+      "sha256": "cf3c80c446db4701ace249d270dc628eb887f7c52e11594412d302efb709d3f3"
+    },
+    {
+      "file": "cocos2d/core/renderer/DirtyRegion.js",
+      "bytes": 9107,
+      "sha256": "641feb6e0d17037970411b188275a856d1861b8af07828f0da32abefda688e1d"
+    },
+    {
+      "file": "cocos2d/core/base-nodes/BaseNodesPropertyDefine.js",
+      "bytes": 4921,
+      "sha256": "f650ff40345f4de7846424a56f0862b8a6e4d767b3cdce01acbe858b4e9657d9"
+    },
+    {
+      "file": "cocos2d/core/base-nodes/CCNode.js",
+      "bytes": 98832,
+      "sha256": "35595642ea237cf69b3d1bbc0d39b2133b910136b8d01254b4c82c97c4bdd1ef"
+    },
+    {
+      "file": "cocos2d/core/base-nodes/CCNodeCanvasRenderCmd.js",
+      "bytes": 24083,
+      "sha256": "203b13227ee8016a3474ef07a38f9e79e907c3ebf3eb9ef63078e9c0b9fd9705"
+    },
+    {
+      "file": "cocos2d/core/base-nodes/CCNodeWebGLRenderCmd.js",
+      "bytes": 2769,
+      "sha256": "e43306f3d6d68bfe2211f2e47cff26bb8cb8005ac13499bb8473afe9a7064efd"
+    },
+    {
+      "file": "cocos2d/core/base-nodes/CCAtlasNode.js",
+      "bytes": 9385,
+      "sha256": "88f9545c41651bc3f3e5478ff6726ab79c907fe9bd543229d14c16b7c39469dd"
+    },
+    {
+      "file": "cocos2d/core/base-nodes/CCAtlasNodeCanvasRenderCmd.js",
+      "bytes": 3643,
+      "sha256": "0d64abb061ab7d4df2333d3bf7348ea0e2aa882a6bfe91ba4c741fd451c99661"
+    },
+    {
+      "file": "cocos2d/core/base-nodes/CCAtlasNodeWebGLRenderCmd.js",
+      "bytes": 6115,
+      "sha256": "264fb7694d7725324934c59cffe636b90a5c42d2a41f2591b7631daaff2c069d"
+    },
+    {
+      "file": "cocos2d/core/textures/TexturesWebGL.js",
+      "bytes": 34744,
+      "sha256": "d3dc641425cd1b373216565656e1057060750e8b9f73586270e9bb160be5cdad"
+    },
+    {
+      "file": "cocos2d/core/textures/TexturesPropertyDefine.js",
+      "bytes": 6716,
+      "sha256": "9b2129b283e5eb406871c30b076243d954d10a817edc8cac8572666dc9ec894b"
+    },
+    {
+      "file": "cocos2d/core/textures/CCTexture2D.js",
+      "bytes": 21760,
+      "sha256": "51dfe4caf286afc9fcb099271d9fc2d10726ceb6ec0ff2b3151c1b9db8971ce8"
+    },
+    {
+      "file": "cocos2d/core/textures/CCTextureCache.js",
+      "bytes": 13922,
+      "sha256": "c310c80d07f5dc87c972ba3dbec4b66dfaf8ed1377b9e9571fd45f084ca99c91"
+    },
+    {
+      "file": "cocos2d/core/textures/CCTextureAtlas.js",
+      "bytes": 24240,
+      "sha256": "b28cbc097f3edadb743c375a6cc8d4388d236217babb1b875cff56c3eec01676"
+    },
+    {
+      "file": "cocos2d/core/scenes/CCScene.js",
+      "bytes": 2405,
+      "sha256": "9dee06b892e078f236d3d4b23f70bd4ff3dce3b51aefaba706f79616d3ae3824"
+    },
+    {
+      "file": "cocos2d/core/scenes/CCLoaderScene.js",
+      "bytes": 5791,
+      "sha256": "d578ac12dbaaa52fc428869fc1bcba2790e710e5f5a7160731ede763e598915f"
+    },
+    {
+      "file": "cocos2d/core/layers/CCLayer.js",
+      "bytes": 26432,
+      "sha256": "02709f5f0fcb13df0d94fcee9ba976f962f9033ae9c3bfb3b3477c5a0f63e160"
+    },
+    {
+      "file": "cocos2d/core/layers/CCLayerCanvasRenderCmd.js",
+      "bytes": 16392,
+      "sha256": "5ac1eb706586a5ac5ac3919934cc93af0e4597ed459a47b187ce1f02ee5e80d2"
+    },
+    {
+      "file": "cocos2d/core/layers/CCLayerWebGLRenderCmd.js",
+      "bytes": 11938,
+      "sha256": "edfdbc65d003796a1ad91c1798f07810bb70117de6a0d9c2dcac39e26b0075a8"
+    },
+    {
+      "file": "cocos2d/core/sprites/SpritesPropertyDefine.js",
+      "bytes": 2671,
+      "sha256": "a65b2b9e92cbcce6a9a9ada91b53e11cb376bffbdcc441f1bd89fcb2821e6208"
+    },
+    {
+      "file": "cocos2d/core/sprites/CCSprite.js",
+      "bytes": 33403,
+      "sha256": "10f596b1c5cd76dbb48f0902dd3cb7f2c9bd2060efdcc176940a7e15a150a96f"
+    },
+    {
+      "file": "cocos2d/core/sprites/CCSpriteCanvasRenderCmd.js",
+      "bytes": 10134,
+      "sha256": "06bc063ad2623489929ce7931bc8cffb4971b32114b43f58a5fe1175105d064e"
+    },
+    {
+      "file": "cocos2d/core/sprites/CCSpriteWebGLRenderCmd.js",
+      "bytes": 12026,
+      "sha256": "81f2eeb9d4695b559cd7b997457653ef280e7492089b3f2362fc3b2f83a2b240"
+    },
+    {
+      "file": "cocos2d/core/sprites/CCSpriteBatchNode.js",
+      "bytes": 14475,
+      "sha256": "fce29fb345d60b2de5b5660021cebe01e515710e2d1d6fa8cc1ee381238e8dc2"
+    },
+    {
+      "file": "cocos2d/core/sprites/CCBakeSprite.js",
+      "bytes": 3173,
+      "sha256": "974cf9c594a83e9467bb0e2ca19bfd4fe6aba81b60290c45cd0ee8a60287292f"
+    },
+    {
+      "file": "cocos2d/core/sprites/CCAnimation.js",
+      "bytes": 15836,
+      "sha256": "846756bd078ebe8bf52b44c58e4f5281b3e6dc29e0a350c40f215b5512a7eead"
+    },
+    {
+      "file": "cocos2d/core/sprites/CCAnimationCache.js",
+      "bytes": 7752,
+      "sha256": "2be6abe50f16e03864c3c20708079cee0e83879b07fc60e9ad6d9f0c69a6345e"
+    },
+    {
+      "file": "cocos2d/core/sprites/CCSpriteFrame.js",
+      "bytes": 14930,
+      "sha256": "abe4f183c54f2c34f7e5f9227c3570621a08700efb0e1b05cd77be2bda020fec"
+    },
+    {
+      "file": "cocos2d/core/sprites/CCSpriteFrameCache.js",
+      "bytes": 15183,
+      "sha256": "45115949157c5f5a6abeb2ae133da938938dcdf0553583e29c9d4e5e4c760f47"
+    },
+    {
+      "file": "cocos2d/core/CCConfiguration.js",
+      "bytes": 8268,
+      "sha256": "2512cf23340cb39bcb7b72e69121d9db52247d5308d7b23daae0f54b8958ddfa"
+    },
+    {
+      "file": "cocos2d/core/CCDirector.js",
+      "bytes": 29461,
+      "sha256": "9ee83258da60faad2c62e0cd9ce0fd80426a255980594d063228ab50ef6f6d4c"
+    },
+    {
+      "file": "cocos2d/core/CCDirectorCanvas.js",
+      "bytes": 3213,
+      "sha256": "7446c10b9579baa4608b0774d64a215ade9099f42f6d40ed9ae4883b0ba9e27f"
+    },
+    {
+      "file": "cocos2d/core/CCDirectorWebGL.js",
+      "bytes": 7529,
+      "sha256": "5242d49713bb343c50622b8018a6af22f42bd4ed14e81014c9ef709e7f69a7fc"
+    },
+    {
+      "file": "cocos2d/core/CCScheduler.js",
+      "bytes": 35081,
+      "sha256": "03a9687bf3228587fd4823124e3b2393fd6272c6526ed31b1c61de7ef332c96c"
+    },
+    {
+      "file": "cocos2d/core/CCDrawingPrimitivesCanvas.js",
+      "bytes": 15020,
+      "sha256": "f93b86c185931daa43285a98dd6e7875ea34c0787c6a08870ba52cc6c0586e1a"
+    },
+    {
+      "file": "cocos2d/core/CCDrawingPrimitivesWebGL.js",
+      "bytes": 18053,
+      "sha256": "83f817818e8d91df448b13e7af010ae6f27d3982177f7aaa39d5dfeed8126040"
+    },
+    {
+      "file": "cocos2d/core/labelttf/LabelTTFPropertyDefine.js",
+      "bytes": 3735,
+      "sha256": "3de54e22885a2b22ff457c8f773a62b345c6477b5253be8599d8dc47f0e9299c"
+    },
+    {
+      "file": "cocos2d/core/labelttf/CCLabelTTF.js",
+      "bytes": 34354,
+      "sha256": "0bf57fb2dfd304ab0cda1499d4afc8915e8806116a493a22d40cda18ac238987"
+    },
+    {
+      "file": "cocos2d/core/labelttf/CCLabelTTFCanvasRenderCmd.js",
+      "bytes": 23031,
+      "sha256": "eaec62795ba93ff457de7ce4c1f34b6b832cc95e142cd6afc6745c78aa227fe3"
+    },
+    {
+      "file": "cocos2d/core/labelttf/CCLabelTTFWebGLRenderCmd.js",
+      "bytes": 1790,
+      "sha256": "42e47d33d4f5bc51bfc8035180891e38f6150c858eaccb64fabde1b1d8901a96"
+    },
+    {
+      "file": "cocos2d/core/CCActionManager.js",
+      "bytes": 13076,
+      "sha256": "9ccba6dde51054850c306b75b00992b6ee6f71c6e839f40ab2c8843f9d980601"
+    },
+    {
+      "file": "cocos2d/core/utils/CCProfiler.js",
+      "bytes": 4668,
+      "sha256": "a46c4f571475e439f808264c175b1ba2cb8340001c1194cdc4a6be22716f5be1"
+    },
+    {
+      "file": "cocos2d/actions/CCAction.js",
+      "bytes": 19586,
+      "sha256": "e0cab933f677861ec2013b1e210ff01e68891c502d6bf93382a85627d307e802"
+    },
+    {
+      "file": "cocos2d/actions/CCActionInterval.js",
+      "bytes": 109995,
+      "sha256": "eaca62fc317e9cee954ec1b33952f4e5bc60ed657c2cd8eb78a689266db3c262"
+    },
+    {
+      "file": "cocos2d/actions/CCActionInstant.js",
+      "bytes": 18816,
+      "sha256": "201a1009295f36dc18043edea781fa65770376a0874d249a9543ea7b27183f58"
+    },
+    {
+      "file": "cocos2d/actions/CCActionEase.js",
+      "bytes": 97566,
+      "sha256": "930dbc6d223084b1ac5a2762305e310d7a8e5b9a2f6b5984668590d05219f958"
+    },
+    {
+      "file": "cocos2d/actions/CCActionCatmullRom.js",
+      "bytes": 18442,
+      "sha256": "d8ce3e356fc638fdd7280887cb6e0bf9379d48ca551719d24f8c79447b97aced"
+    },
+    {
+      "file": "cocos2d/actions/CCActionTween.js",
+      "bytes": 5488,
+      "sha256": "f72973b2f7f45bd7535f27ae7b0df0329eb27016ee10d501ad7926074e9403ad"
+    },
+    {
+      "file": "licenses/LICENSE_cocos2d-html5.txt",
+      "bytes": 1167,
+      "sha256": "3468be9001d3ad31cd88a3300f4e2141d3607ef83e224d67839d38b5d5733110"
+    },
+    {
+      "file": "licenses/LICENSE_cocos2d-x.txt",
+      "bytes": 1162,
+      "sha256": "03c53bfd36ac9de711f82e2d9d35b1814fb2b8034d56d93a2e3795ed94a23f84"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "kitefall-night-express",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.17"
+  },
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "test": "node --test --test-reporter=spec test/rules.test.mjs",
+    "replay": "node tools/replay.mjs",
+    "browser": "node tools/browser.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.62.1"
+  }
+}

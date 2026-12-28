@@ -1,0 +1,106 @@
+{
+  "engine": "Cocos2d-JS v3.17",
+  "browser": "159.0.4402.78",
+  "test": "Playwright offline file URLs",
+  "network": [],
+  "exceptions": [],
+  "report": [
+    {
+      "path": "keyboard all levels virtual clock",
+      "keys": [
+        {
+          "stage": 1,
+          "ticks": 1072,
+          "seals": 3,
+          "stars": 3,
+          "deaths": 0,
+          "jumps": 7,
+          "bursts": 0
+        },
+        {
+          "stage": 2,
+          "ticks": 1047,
+          "seals": 3,
+          "stars": 6,
+          "deaths": 0,
+          "jumps": 7,
+          "bursts": 0
+        },
+        {
+          "stage": 3,
+          "ticks": 1147,
+          "seals": 3,
+          "stars": 9,
+          "deaths": 0,
+          "jumps": 7,
+          "bursts": 6
+        },
+        {
+          "stage": 4,
+          "ticks": 1114,
+          "seals": 3,
+          "stars": 12,
+          "deaths": 0,
+          "jumps": 8,
+          "bursts": 4
+        },
+        {
+          "stage": 5,
+          "ticks": 1204,
+          "seals": 3,
+          "stars": 15,
+          "deaths": 0,
+          "jumps": 9,
+          "bursts": 7
+        },
+        {
+          "stage": 6,
+          "ticks": 1271,
+          "seals": 3,
+          "stars": 18,
+          "deaths": 0,
+          "jumps": 8,
+          "bursts": 10
+        },
+        {
+          "stage": 7,
+          "ticks": 1213,
+          "seals": 3,
+          "stars": 21,
+          "deaths": 0,
+          "jumps": 9,
+          "bursts": 8
+        },
+        {
+          "stage": 8,
+          "ticks": 1462,
+          "seals": 3,
+          "stars": 24,
+          "deaths": 0,
+          "jumps": 10,
+          "bursts": 10
+        }
+      ],
+      "reloadStars": 24
+    },
+    {
+      "path": "portrait-to-landscape",
+      "points": 3,
+      "position": 279,
+      "jump": 1,
+      "dash": 1
+    },
+    {
+      "path": "desktop",
+      "demoTicks": 1462,
+      "starsAfterDemo": 0,
+      "focus": "pause",
+      "soundSaved": true,
+      "keyboard": true
+    },
+    {
+      "path": "starter",
+      "director": true
+    }
+  ]
+}

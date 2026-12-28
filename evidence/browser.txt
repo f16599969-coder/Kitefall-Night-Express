@@ -1,0 +1,13 @@
+KEY 1 won 1072 7 0 7 0 2394
+KEY 2 won 1047 7 0 7 0 2340
+KEY 3 won 1147 7 6 7 0 2966
+KEY 4 won 1114 8 4 7 0 2787
+KEY 5 won 1204 9 7 7 0 3158
+KEY 6 won 1271 8 10 7 0 3507
+KEY 7 won 1213 9 8 7 0 3264
+KEY 8 won 1462 10 10 7 0 3933
+PASS keyboard
+PASS touch
+PASS desktop
+PASS workshop
+PASS 4 sessions 0 remote requests 0 page errors
